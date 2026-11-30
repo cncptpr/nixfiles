@@ -375,37 +375,15 @@
     "home-manager": {
       "inputs": {
         "nixpkgs": [
-          "nix-yazi-plugins",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1794278858,
-        "narHash": "sha256-rkrJwLgLSHBnXfgoSKIDa+2LLGdTqynsV3GAxOTGhUU=",
+        "lastModified": 1795827905,
+        "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "82ce401aa350502897c3f2e85f384d61cd3b0b6d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "type": "github"
-      }
-    },
-    "home-manager_2": {
-      "inputs": {
-        "nixpkgs": [
-          "zen-browser",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792098797,
-        "narHash": "sha256-u4DIIZgznEGzByxXrxWCXK19VcMtTBmi/M9gZ7Jk9bM=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "640725978b99076e18e069f6e7d2959124584f8f",
+        "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
         "type": "github"
       },
       "original": {
@@ -442,6 +420,27 @@
       "original": {
         "owner": "RivoLink",
         "repo": "leaf",
+        "type": "github"
+      }
+    },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796001553,
+        "narHash": "sha256-HzjQNEitflB9I1R2IQQBQx9NElItT3J2yCdVuOlVbPg=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "27d64dc1a54dba8854e60cbd6b96655d193828f5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "ref": "cachix",
+        "repo": "luciole",
         "type": "github"
       }
     },
@@ -510,7 +509,9 @@
         "flake-utils": "flake-utils_2",
         "flake-utils-plus": "flake-utils-plus",
         "haumea": "haumea",
-        "home-manager": "home-manager",
+        "home-manager": [
+          "home-manager"
+        ],
         "nix-wrapper-modules": [
           "wrapper-modules"
         ],
@@ -667,8 +668,10 @@
         "ensure-dirs": "ensure-dirs",
         "flake-parts": "flake-parts_2",
         "helium": "helium",
+        "home-manager": "home-manager",
         "import-tree": "import-tree",
         "leaf": "leaf",
+        "luciole": "luciole",
         "mm": "mm",
         "nerdlog": "nerdlog",
         "nix-yazi-plugins": "nix-yazi-plugins",
@@ -864,7 +867,9 @@
     },
     "zen-browser": {
       "inputs": {
-        "home-manager": "home-manager_2",
+        "home-manager": [
+          "home-manager"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ]

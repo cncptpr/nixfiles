@@ -83,6 +83,10 @@
       url = "git+https://codeberg.org/cncptpr/mm";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    luciole = {
+      url="github:noctalia-dev/luciole/cachix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

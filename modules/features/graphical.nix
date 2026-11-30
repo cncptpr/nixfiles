@@ -3,6 +3,7 @@
 
     imports = with self.nixosModules; [
       niri
+      luciole
       zenBrowser
       kitty
       photocraft

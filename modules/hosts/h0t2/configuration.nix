@@ -22,6 +22,7 @@ in
         h0t2BackupOnedrive
         age
         deployUser
+        deployScripts
         blockIPv6
         openssh
 

@@ -22,6 +22,7 @@
         age
         nmProfiles
         deployScripts
+        deployUser
         nixd
       ];
 

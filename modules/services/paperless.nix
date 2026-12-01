@@ -1,3 +1,4 @@
+{ inputs, ... }:
 {
   flake.nixosModules.paperless =
     {
@@ -8,6 +9,8 @@
     }:
     let
       cfg = config.services.paperless;
+      # Use the cached 26.11 build instead of building Paperless from unstable.
+      package = inputs.nixpkgs-paperless.legacyPackages.${pkgs.stdenv.hostPlatform.system}.paperless-ngx;
     in
     {
 
@@ -15,6 +18,7 @@
 
       services.paperless = {
         enable = true;
+        inherit package;
         address = "0.0.0.0";
         port = 28981;
 

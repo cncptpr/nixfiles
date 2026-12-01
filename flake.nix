@@ -1,6 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/ca754bde9277dab4f3f654a09eea3d45e573f69d";
+    nixpkgs-paperless.url = "github:NixOS/nixpkgs/nixos-26.11";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs-lib";

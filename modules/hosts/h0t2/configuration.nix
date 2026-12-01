@@ -66,7 +66,6 @@ in
         lazygit
         opencode
         nil
-        nix-output-monitor
       ];
 
       system.stateVersion = "26.05";

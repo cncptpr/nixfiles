@@ -78,7 +78,6 @@
 
         # Other
         herdr
-        nix-output-monitor
 
         ntfs3g
         heroic

@@ -67,18 +67,18 @@
         lazygit
         devenv
 
+        ddgr
         ghgrab
 
         bat
         herdr
-        nix-output-monitor
-
-        eduvpn-client
 
         agent-browser
         chromium
 
-        ddgr
+        eduvpn-client
+
+        kdePackages.ktouch
       ];
 
       virtualisation.libvirtd.enable = true;

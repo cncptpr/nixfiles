@@ -110,6 +110,7 @@
             gc = "git commit";
             gcm = "git commit -m";
             gp = "git push";
+            gpf = "git push --force-with-lease";
             gl = "git pull";
             glr = "git pull -r";
             gd = "git diff";

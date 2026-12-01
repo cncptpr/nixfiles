@@ -8,6 +8,7 @@
       kitty
       photocraft
       helium
+      prospectMail
     ];
 
     environment.systemPackages = with pkgs; [

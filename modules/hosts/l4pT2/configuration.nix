@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   ...
 }:
 {
@@ -75,8 +74,6 @@
         nix-output-monitor
 
         eduvpn-client
-
-        thunderbird
 
         agent-browser
         chromium

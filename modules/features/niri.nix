@@ -40,6 +40,10 @@ in
         };
       };
 
+      imports = [
+        inputs.noctalia.nixosModules.default
+      ];
+
       config = {
         programs.niri = {
           enable = true;
@@ -51,7 +55,6 @@ in
           [
             xwayland-satellite
             vicinae
-            noctalia
             wezterm
             brightnessctl
             playerctl
@@ -82,6 +85,12 @@ in
               [ ]
           );
 
+        programs.noctalia = {
+          enable = true;
+          recommendedServices.enable = true;
+          systemd.enable = true;
+        };
+
         systemd.user.services.vicinae = {
           enable = true;
           description = "Vicinae Server";
@@ -93,23 +102,6 @@ in
             ExecStart = "${lib.getExe pkgs.vicinae} server";
             Restart = "on-failure";
             RestartSec = 2;
-          };
-
-          wantedBy = [ "default.target" ];
-        };
-
-        systemd.user.services.noctalia = {
-
-          enable = true;
-          description = "Noctalia Shell";
-          after = [ "graphical-session.target" ];
-          enableDefaultPath = false;
-
-          serviceConfig = {
-            Type = "simple";
-            ExecStart = "${lib.getExe pkgs.noctalia}";
-            Restart = "on-failure";
-            RestartSec = "2";
           };
 
           wantedBy = [ "default.target" ];

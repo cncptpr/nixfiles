@@ -214,6 +214,23 @@
         "type": "github"
       }
     },
+    "flectar-mail": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796324185,
+        "narHash": "sha256-MFLPo4pgiLPs6rQ9RgD4sv4P9Px3Qzj4il2KmTD44L0=",
+        "owner": "flectar",
+        "repo": "mail",
+        "rev": "2e1f2305feb85214cbef7fb5c08279bcf2ffbc14",
+        "type": "github"
+      },
+      "original": {
+        "owner": "flectar",
+        "ref": "v0.1.0-beta.1",
+        "repo": "mail",
+        "type": "github"
+      }
+    },
     "haumea": {
       "inputs": {
         "nixpkgs": [
@@ -596,6 +613,7 @@
         "flake-parts": "flake-parts",
         "flake-utils": "flake-utils",
         "flake-utils-plus": "flake-utils-plus",
+        "flectar-mail": "flectar-mail",
         "haumea": "haumea",
         "helium": "helium",
         "home-manager": "home-manager",

@@ -130,6 +130,10 @@
       url = "github:nolight132/photocraft-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    flectar-mail = {
+      url = "github:flectar/mail/v0.1.0-beta.1";
+      flake = false;
+    };
     signal-whisper = {
       # url = "git+file:///home/cncptpr/Projects/signal-whisper";
       url = "github:haennes/signal-whisper";

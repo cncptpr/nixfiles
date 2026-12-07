@@ -9,6 +9,7 @@
       photocraft
       helium
       prospectMail
+      flectarMail
     ];
 
     environment.systemPackages = with pkgs; [

@@ -10,39 +10,46 @@
     { system, ... }:
     let
       pkgs = inputs.nixpkgs.legacyPackages.${system};
+      version = "0.1.0-beta.1";
+      appimage =
+        if system == "x86_64-linux" then
+          {
+            file = "flectar-mail-${version}-linux-x64.AppImage";
+            hash = "sha256-SCx+sa8u2YYX3Nbhkm/qkdrypp/6XhaeZLCkWQegH48=";
+          }
+        else if system == "aarch64-linux" then
+          {
+            file = "flectar-mail-${version}-linux-arm64.AppImage";
+            hash = "sha256-iuWOjN2tu3HQUh2dCJZeTBOeyAuDEs4Sb7uY9i0cSdc=";
+          }
+        else
+          throw "flectar-mail is only packaged for Linux x86_64 and aarch64";
+      src = pkgs.fetchurl {
+        url = "https://github.com/flectar/mail/releases/download/v${version}/${appimage.file}";
+        inherit (appimage) hash;
+      };
+      contents = pkgs.appimageTools.extract {
+        pname = "flectar-mail";
+        inherit version src;
+      };
+      app = pkgs.appimageTools.wrapType2 {
+        pname = "flectar-mail";
+        inherit version src;
+      };
+      desktop = pkgs.runCommand "flectar-mail-desktop-${version}" { } ''
+        install -Dm644 ${contents}/usr/share/applications/com.flectar.mail.desktop \
+          $out/share/applications/com.flectar.mail.desktop
+        install -Dm644 ${contents}/flectar-mail.png \
+          $out/share/pixmaps/com.flectar.mail.png
+      '';
     in
     pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-      packages.flectar-mail = pkgs.rustPlatform.buildRustPackage {
-        pname = "flectar-mail";
-        version = "0.1.0-beta.1";
-
-        src = inputs.flectar-mail;
-        cargoLock = {
-          lockFile = "${inputs.flectar-mail}/Cargo.lock";
-          outputHashes."flectar-mail-sync-client-0.1.0" =
-            "sha256-3hNbAlNGnNP1d1CJi1iCLujRXEKyB/Jlk8IvYZGxi5g=";
-        };
-        cargoBuildFlags = [
-          "--bin"
-          "flectar-mail"
+      packages.flectar-mail = pkgs.symlinkJoin {
+        name = "flectar-mail-${version}";
+        paths = [
+          app
+          desktop
         ];
-        nativeBuildInputs = [
-          pkgs.pkg-config
-          pkgs.python3
-        ];
-        buildInputs = with pkgs; [
-          aws-lc
-          dbus
-          fontconfig
-          libx11
-          libxcb
-          libxcursor
-          libxkbcommon
-          vulkan-loader
-          wayland
-        ];
-        doCheck = false;
-
         meta = with pkgs.lib; {
           description = "Native open-source email client";
           homepage = "https://github.com/flectar/mail";

@@ -17,6 +17,8 @@
       wl-clipboard-x11
 
       signal-desktop
+
+      bitwarden-desktop
     ];
 
     services.displayManager.gdm.enable = true;

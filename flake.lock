@@ -565,11 +565,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794237812,
-        "narHash": "sha256-YXULrokghZil8Oiwg44FnSiuIqM/Hp9e/3iZtsavFFA=",
+        "lastModified": 1796668658,
+        "narHash": "sha256-Cz+4jG1Iwxnbc+iWa0BG9w6DKA4mB3ff5qpU47H3C8E=",
         "owner": "nolight132",
         "repo": "photocraft-flake",
-        "rev": "9ec434e14d6b9f61bac1cf076b5a81f1e3886d01",
+        "rev": "cb06a9aa8afbb7aeed3565e6c298c5c68343ce6e",
         "type": "github"
       },
       "original": {

@@ -55,5 +55,10 @@
       gdb
       gf
     ];
+
+    programs.direnv = {
+      enable = true;
+      enableFishIntegration = true;
+    };
   };
 }

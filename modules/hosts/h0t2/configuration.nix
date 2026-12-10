@@ -25,6 +25,7 @@ in
         deployScripts
         blockIPv6
         openssh
+        containers
 
         # Services
         newt
@@ -35,7 +36,7 @@ in
         perfectSmithing
         shogging
         signalWhisper
-        # memos
+        memos
 
         # Utils
         inputs.ensure-dirs.nixosModules.default

@@ -3,30 +3,47 @@
   flake.nixosModules.memos =
     { config, ... }:
     let
-      cfg = config.services.memos;
       port = 5230;
+      cfg = config.custom.containers.memos;
+      rp = config.custom.reverse-proxy.memos;
     in
     {
-      services.memos = {
-        enable = true;
-        dataDir = "/mass/data/memos";
-        settings = {
-          MEMOS_MODE = "prod";
-          MEMOS_ADDR = "127.0.0.1";
-          MEMOS_PORT = toString port;
-          MEMOS_DATA = "/mass/data/memos";
-          MEMOS_DRIVER = "sqlite";
-          MEMOS_INSTANCE_URL = "https://memos.cncptpr.xyz";
+      custom.containers.memos = {
+        allowPorts = [ port ];
+
+        mounts.data = {
+          local = "/var/lib/memos/";
+          host = "/mass/data/memos/";
+        };
+
+        module = { config, lib, ... }: {
+          services.memos = {
+            enable = true;
+            dataDir = cfg.mounts.data.local;
+            settings = {
+              MEMOS_MODE = "prod";
+              MEMOS_ADDR = "0.0.0.0";
+              MEMOS_PORT = toString port;
+              MEMOS_DATA = cfg.mounts.data.local;
+              MEMOS_INSTANCE_URL = "https://${rp.domain}/";
+            };
+          };
         };
       };
 
       custom.reverse-proxy.memos = {
         name = "Memos";
+        url = cfg.localAddress;
         port = port;
         domain = "memos.cncptpr.xyz";
         authentication = true;
       };
 
-      ensureDirs.dirs."${cfg.dataDir}" = { inherit (cfg) user group; };
+      # TODO: Add uid/gid support to ensureDirs
+      # ensureDirs.dirs."${cfg.mounts.data.host}" = {
+      #   user = "999";
+      #   group = "999";
+      # };
+
     };
 }

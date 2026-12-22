@@ -19,6 +19,7 @@
       signal-desktop
 
       bitwarden-desktop
+      ladybird
     ];
 
     services.displayManager.gdm.enable = true;

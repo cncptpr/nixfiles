@@ -15,8 +15,28 @@
                 type = lib.types.str;
                 default = config.custom.containerIps.${name};
               };
-              "allowPorts" = lib.mkOption {
+              "allowTCPPorts" = lib.mkOption {
                 type = lib.types.listOf lib.types.port;
+                default = [ ];
+              };
+              "allowUDPPorts" = lib.mkOption {
+                type = lib.types.listOf lib.types.port;
+                default = [ ];
+              };
+              "allowedDevices" = lib.mkOption {
+                type = lib.types.listOf (
+                  lib.types.submodule {
+                    options = {
+                      node = lib.mkOption {
+                        type = lib.types.str;
+                      };
+                      modifier = lib.mkOption {
+                        type = lib.types.str;
+                      };
+                    };
+                  }
+                );
+                default = [ ];
               };
               "mounts" = lib.mkOption {
                 type = lib.types.attrsOf (
@@ -51,12 +71,12 @@
         useOr = nullable: fallback: if nullable != null then nullable else fallback;
       in
       {
-        networking.nat = {
-          enable = true;
-          internalInterfaces = [ "ve-*" ];
-          externalInterface = "ens3";
-          enableIPv6 = false;
-        };
+        # networking.nat = {
+        #   enable = true;
+        #   internalInterfaces = [ "ve-*" ];
+        #   externalInterface = "ens3";
+        #   enableIPv6 = false;
+        # };
 
         containers = lib.mapAttrs (name: cfg: {
           autoStart = true;
@@ -64,6 +84,7 @@
           privateNetwork = true;
           hostAddress = useOr cfg.hostAddress config.custom.containerIps.host;
           localAddress = useOr cfg.localAddress config.custom.containerIps.${name};
+          allowedDevices = cfg.allowedDevices;
 
           bindMounts = lib.mergeAttrsList (
             lib.mapAttrsToList (_: mount: {
@@ -77,7 +98,8 @@
           config = { lib, ... }: {
             imports = [ cfg.module ];
             networking = {
-              firewall.allowedTCPPorts = cfg.allowPorts;
+              firewall.allowedTCPPorts = cfg.allowTCPPorts;
+              firewall.allowedUDPPorts = cfg.allowUDPPorts;
               useHostResolvConf = lib.mkForce false;
             };
 

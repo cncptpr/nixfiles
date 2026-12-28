@@ -9,7 +9,7 @@
     in
     {
       custom.containers.memos = {
-        allowPorts = [ port ];
+        allowTCPPorts = [ port ];
 
         mounts.data = {
           local = "/var/lib/memos/";

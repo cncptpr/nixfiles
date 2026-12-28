@@ -37,6 +37,7 @@ in
         shogging
         signalWhisper
         memos
+        # jellyfin
 
         # Utils
         inputs.ensure-dirs.nixosModules.default

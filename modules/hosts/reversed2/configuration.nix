@@ -41,6 +41,13 @@
         interface = "ens18";
       };
 
+      networking.interfaces.ens18.ipv6.addresses = [
+        {
+          address = "2a06:de00:401:416b::1";
+          prefixLength = 64;
+        }
+      ];
+
       networking.hostName = host;
 
       virtualisation.docker.enable = true;

@@ -12,12 +12,12 @@
       exifaudio.enable = true;
       full-border.enable = true;
       git.enable = true;
-      glow.enable = true;
+      # glow.enable = true;
       jump-to-char.enable = true;
       open-with-cmd.enable = true;
       ouch.enable = true;
-      recycle-bin.enable = true;
-      relative-motions.enable = true;
+      # recycle-bin.enable = true;
+      # relative-motions.enable = true;
       rich-preview.enable = true;
       smart-enter.enable = true;
       smart-filter.enable = true;

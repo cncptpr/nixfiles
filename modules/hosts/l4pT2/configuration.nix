@@ -77,6 +77,7 @@
         chromium
 
         eduvpn-client
+        wdisplays
 
         kdePackages.ktouch
       ];

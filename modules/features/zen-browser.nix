@@ -31,11 +31,10 @@
           };
         };
       };
-      # zenBrowserPkg = pkgs.wrapFirefox zenBrowserConfed { };
     in
     {
       environment.systemPackages = [
-        zenBrowserConfed
+        inputs.zen-browser.packages.${system}.twilight
         # zenBrowserConfed
       ];
     };

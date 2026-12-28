@@ -22,3 +22,8 @@ command = "nixd"
 
 # # for reversed2 host
 # nixos = { expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.reversed2.options" }
+
+[[language]]
+name = "markdown"
+formatter = { command = "prettier", args = ["--parser", "markdown"] }
+auto-format = true

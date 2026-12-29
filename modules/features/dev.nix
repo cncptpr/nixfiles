@@ -13,8 +13,10 @@
 
       # Git
       lazygit
+      gitoxide
       gh
       forgejo-cli # fj
+      tangled-cli # tangled
 
       # Typst
       tinymist

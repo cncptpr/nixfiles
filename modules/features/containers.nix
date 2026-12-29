@@ -71,12 +71,12 @@
         useOr = nullable: fallback: if nullable != null then nullable else fallback;
       in
       {
-        # networking.nat = {
-        #   enable = true;
-        #   internalInterfaces = [ "ve-*" ];
-        #   externalInterface = "ens3";
-        #   enableIPv6 = false;
-        # };
+        networking.nat = {
+          enable = true;
+          internalInterfaces = [ "ve-*" ];
+          externalInterface = "enp2s0";
+          enableIPv6 = false;
+        };
 
         containers = lib.mapAttrs (name: cfg: {
           autoStart = true;
@@ -100,6 +100,11 @@
             networking = {
               firewall.allowedTCPPorts = cfg.allowTCPPorts;
               firewall.allowedUDPPorts = cfg.allowUDPPorts;
+
+              defaultGateway = {
+                address = cfg.hostAddress;
+                interface = "eth0";
+              };
               useHostResolvConf = lib.mkForce false;
             };
 

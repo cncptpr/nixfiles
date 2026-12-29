@@ -14,7 +14,8 @@
         custom.containerIps = {
           host = ip 1;
           memos = ip 2;
-          jellyfin = ip 3;
+          pds = ip 3;
+          jellyfin = ip 4;
         };
       };
     };

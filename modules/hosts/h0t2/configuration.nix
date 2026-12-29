@@ -23,7 +23,7 @@ in
         age
         deployUser
         deployScripts
-        blockIPv6
+        # blockIPv6
         openssh
         containers
 
@@ -38,6 +38,7 @@ in
         signalWhisper
         memos
         # jellyfin
+        pds
 
         # Utils
         inputs.ensure-dirs.nixosModules.default
@@ -49,6 +50,8 @@ in
 
       networking.hostName = host;
       networking.networkmanager.enable = true;
+      networking.nftables.enable = true;
+      networking.nftables.flushRuleset = false;
 
       # from /etc/ssh/ssh_host_ed25519_key.pub
       age.rekey.hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJB0m5CGrE6RBEMpQLmM1gR0BhRAtxSxRn9WfjNCu90N root@h0t2";

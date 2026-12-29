@@ -56,7 +56,7 @@
 
       custom.reverse-proxy.jellyfin = {
         name = "Jellyfin";
-        url = cfg.localAddress;
+        url = cfg.hostname;
         port = port;
         domain = "jellyfin.cncptpr.xyz";
         authentication = false;

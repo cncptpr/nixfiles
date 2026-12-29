@@ -30,7 +30,7 @@
       };
 
       custom.containers.pds = {
-        allowPorts = [ port ];
+        allowTCPPorts = [ port ];
 
         mounts = {
           data = {
@@ -67,7 +67,7 @@
 
       custom.reverse-proxy.pds = {
         name = "ATProto PDS";
-        url = cfg.localAddress;
+        url = cfg.hostname;
         port = port;
         domain = "pds.cncptpr.xyz";
         authentication = false;

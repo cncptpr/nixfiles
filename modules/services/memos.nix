@@ -33,7 +33,7 @@
 
       custom.reverse-proxy.memos = {
         name = "Memos";
-        url = cfg.localAddress;
+        url = cfg.hostname;
         port = port;
         domain = "memos.cncptpr.xyz";
         authentication = true;

@@ -39,6 +39,7 @@ in
         memos
         # jellyfin
         pds
+        tangledKnot
 
         # Utils
         inputs.ensure-dirs.nixosModules.default

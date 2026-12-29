@@ -67,10 +67,9 @@
       environment.systemPackages = with pkgs; [
         gh
         lazygit
-        devenv
 
-        agent-browser
-        chromium
+        # agent-browser
+        # chromium
 
         nil
 

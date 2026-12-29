@@ -65,7 +65,6 @@
 
         gh
         lazygit
-        devenv
 
         ddgr
         ghgrab

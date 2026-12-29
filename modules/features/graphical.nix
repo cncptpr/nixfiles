@@ -6,10 +6,10 @@
       luciole
       zenBrowser
       kitty
-      photocraft
+      # photocraft
       helium
-      prospectMail
-      flectarMail
+      # prospectMail
+      # flectarMail
     ];
 
     environment.systemPackages = with pkgs; [
@@ -18,8 +18,8 @@
 
       signal-desktop
 
-      bitwarden-desktop
-      ladybird
+      # bitwarden-desktop
+      # ladybird
     ];
 
     services.displayManager.gdm.enable = true;

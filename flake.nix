@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/ca754bde9277dab4f3f654a09eea3d45e573f69d";
+    nixpkgs.url = "github:NixOS/nixpkgs";
     nixpkgs-paperless.url = "github:NixOS/nixpkgs/nixos-26.11";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
@@ -46,7 +46,7 @@
     };
 
     nix-yazi-plugins = {
-      url = "github:cncptpr/nix-yazi-plugins";
+      url = "github:cncptpr/nix-yazi-plugins/12f1dc5531fa5e73f17bc0bacfba930a44f91e1c";
       inputs.flake-utils.follows = "flake-utils";
       inputs.flake-utils-plus.follows = "flake-utils-plus";
       inputs.haumea.follows = "haumea";

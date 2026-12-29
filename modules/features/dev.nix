@@ -10,6 +10,7 @@
       tealdeer # tldr, but fast
       opencode
       fzf
+      # devenv
 
       # Git
       lazygit
